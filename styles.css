@@ -1,23 +1,23 @@
 :root {
-  /* Logo-Matched Light & Halka Dark Blue (Medium-Dark Navy) Palette */
-  --brand-blue: #0057ff;
-  --brand-blue-hover: #0044cc;
-  --brand-blue-soft: rgba(0, 87, 255, 0.09);
-  --brand-blue-glow: rgba(0, 87, 255, 0.28);
-  --brand-cyan: #38bdf8;
+  /* Logo-Matched Light & Lighter Royal-to-Sky Blue Palette */
+  --brand-blue: #0077e6;
+  --brand-blue-hover: #0062bd;
+  --brand-blue-soft: rgba(0, 149, 235, 0.1);
+  --brand-blue-glow: rgba(14, 165, 233, 0.3);
+  --brand-cyan: #0ea5e9;
   --accent-lime: #a3e635;
 
   /* Light Surfaces */
   --bg-white: #ffffff;
-  --bg-light: #f4f8ff;
-  --bg-soft: #eaf1ff;
+  --bg-light: #f3f9ff;
+  --bg-soft: #e6f3ff;
 
-  /* Halka Dark Blue (Medium-Dark Royal Navy - Not Pitch Black) */
-  --navy-deep: #0f2447;
-  --navy-mid: #163466;
-  --navy-card: rgba(255, 255, 255, 0.08);
-  --navy-border: rgba(147, 197, 253, 0.24);
-  --bg-hero: linear-gradient(135deg, #0d2142 0%, #15356b 55%, #1d4a92 100%);
+  /* Lighter Royal-to-Azure Blue (Matching User Swatches) */
+  --navy-deep: #0f3b7a;
+  --navy-mid: #0284c7;
+  --navy-card: rgba(255, 255, 255, 0.12);
+  --navy-border: rgba(186, 230, 253, 0.34);
+  --bg-hero: linear-gradient(135deg, #103a78 0%, #0b63b8 52%, #0ea5e9 100%);
 
   /* Typography Ink */
   --ink-dark: #0b1933;
@@ -396,7 +396,7 @@ body {
   font-size: 0.95rem;
   padding: 11px 22px;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #10254a 0%, #0057ff 100%);
+  background: linear-gradient(135deg, #103a78 0%, #0ea5e9 100%);
   color: #ffffff;
   box-shadow: 0 10px 24px var(--brand-blue-glow);
   transition: transform 0.25s var(--ease-expo), box-shadow 0.25s ease;
@@ -670,7 +670,7 @@ body {
 }
 
 .section-soft {
-  background: linear-gradient(180deg, #10264c 0%, #163466 100%);
+  background: linear-gradient(135deg, #114084 0%, #0284c7 100%);
   color: var(--ink-light);
   padding: clamp(60px, 7vw, 96px) 0;
 }
@@ -750,8 +750,8 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: linear-gradient(145deg, #10254a 0%, #1b3f7d 100%);
-  border: 1px solid rgba(147, 197, 253, 0.25);
+  background: linear-gradient(135deg, #114084 0%, #0ea5e9 100%);
+  border: 1px solid rgba(186, 230, 253, 0.34);
   color: #ffffff;
 }
 
@@ -1126,8 +1126,8 @@ body {
 }
 
 .product-feature-row.soft-tint {
-  background: linear-gradient(135deg, #10254a 0%, #183a75 100%);
-  border-color: rgba(147, 197, 253, 0.25);
+  background: linear-gradient(135deg, #114084 0%, #0284c7 100%);
+  border-color: rgba(186, 230, 253, 0.34);
   color: #ffffff;
 }
 
@@ -1231,8 +1231,8 @@ body {
   position: relative;
   border-radius: 18px;
   padding: clamp(48px, 6vw, 84px) clamp(24px, 4vw, 56px);
-  background: linear-gradient(135deg, #10254a 0%, #193e7a 100%);
-  border: 1px solid rgba(147, 197, 253, 0.25);
+  background: linear-gradient(135deg, #114084 0%, #0284c7 100%);
+  border: 1px solid rgba(186, 230, 253, 0.34);
   color: #ffffff;
   text-align: center;
   overflow: hidden;
@@ -1600,7 +1600,7 @@ body {
 .legal-content { display: grid; gap: 20px; }
 
 .legal-summary-box {
-  background: linear-gradient(135deg, #10254a 0%, #17376e 100%);
+  background: linear-gradient(135deg, #114084 0%, #0284c7 100%);
   color: #ffffff;
   border-radius: 14px;
   padding: 26px 30px;
@@ -1640,10 +1640,10 @@ body {
   gap: 8px;
 }
 
-/* Footer (Halka Dark Blue) */
+/* Footer (Matching Royal-to-Sky Blue) */
 .footer {
-  background: #0f2447;
-  color: #dbeafe;
+  background: linear-gradient(135deg, #103a78 0%, #0b5aa8 100%);
+  color: #e0f2fe;
   padding: 36px 0;
   font-size: 0.9rem;
 }
