@@ -7,10 +7,10 @@
   --brand-cyan: #0ea5e9;
   --accent-lime: #a3e635;
 
-  /* Light Surfaces */
+  /* Light Surfaces (Soft Ice-Blue Page Background + Crisp White Cards) */
   --bg-white: #ffffff;
-  --bg-light: #f3f9ff;
-  --bg-soft: #e6f3ff;
+  --bg-light: #eaf2ff;
+  --bg-soft: #e3eeff;
 
   /* Lighter Royal-to-Azure Blue (Matching User Swatches) */
   --navy-deep: #0f3b7a;
@@ -762,9 +762,9 @@ body {
   white-space: nowrap;
 }
 
-/* Alternating Light & Halka Dark Blue Sections */
+/* Alternating Soft Ice-Blue & Royal-Azure Sections */
 .section-light {
-  background: var(--bg-white);
+  background: var(--bg-light);
   color: var(--ink-dark);
   padding: clamp(60px, 7vw, 96px) 0;
 }
@@ -834,7 +834,7 @@ body {
 }
 
 .work-card {
-  background: var(--bg-light);
+  background: var(--bg-white);
   border: 1px solid var(--border-light);
   border-radius: 14px;
   padding: 20px;
@@ -930,7 +930,7 @@ body {
 }
 
 .client-work-card {
-  background: var(--bg-light);
+  background: var(--bg-white);
   border: 1px solid var(--border-light);
   border-radius: 14px;
   padding: 16px;
@@ -1403,7 +1403,7 @@ body {
 }
 
 .stat-card {
-  background: var(--bg-light);
+  background: var(--bg-white);
   border: 1px solid var(--border-light);
   border-radius: 14px;
   padding: 26px 22px;
@@ -1434,7 +1434,7 @@ body {
 }
 
 .why-card {
-  background: var(--bg-light);
+  background: var(--bg-white);
   border: 1px solid var(--border-light);
   border-radius: 14px;
   padding: 28px;
@@ -1586,7 +1586,7 @@ body {
 }
 
 .contact-form {
-  background: var(--bg-light);
+  background: var(--bg-white);
   border: 1px solid var(--border-light);
   border-radius: 16px;
   padding: 32px;
