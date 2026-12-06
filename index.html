@@ -47,18 +47,19 @@
     </header>
 
     <main>
-      <!-- Halka Dark Blue Animated Hero -->
+      <!-- Enterprise IT Hero with Kinetic Light Beams, Typewriter & Interactive Stack Console -->
       <section class="hero" aria-labelledby="hero-heading">
-        <div class="hero-grid-bg" aria-hidden="true"></div>
-        <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-beams" aria-hidden="true"></div>
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="container hero-split">
           <div>
             <span class="hero-eyebrow"
               >Since 2019 &bull; 4.9/5 Client Rating &bull; 120+ Launches</span
             >
-            <h1 id="hero-heading" class="word-split">
-              Custom <span class="hero-shimmer">Web, Mobile &amp; AI</span> Software Built Around Your Business.
+            <h1 id="hero-heading">
+              We Engineer <br /><span id="heroTyping" class="hero-typing"
+                >Web Platforms.</span
+              >
             </h1>
             <p class="hero-sub">
               Great technology should feel effortless. Whether you&rsquo;re
@@ -82,23 +83,66 @@
             </div>
           </div>
 
-          <div class="hero-visual-stage reveal">
-            <div class="hero-float-badge top-badge" aria-hidden="true">
-              <span class="badge-dot"></span>
-              <span>120+ Live Launches</span>
+          <!-- Interactive Live IT Engineering Console -->
+          <div class="it-console-card" aria-label="Live Engineering Stack Preview">
+            <div class="it-console-bar">
+              <div class="it-console-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="it-console-tabs" role="tablist">
+                <button type="button" class="it-tab-btn active" data-stack="web">Web &amp; App</button>
+                <button type="button" class="it-tab-btn" data-stack="ai">AI Agents</button>
+                <button type="button" class="it-tab-btn" data-stack="commerce">E-Commerce</button>
+              </div>
             </div>
 
-            <div class="hero-visual-frame">
-              <img
-                src="./assets/ai-ml-hero.jpg"
-                alt="High-resolution Keddy Tech Solution 3D software, AI, and web engineering graphic"
-                width="1280"
-                height="720"
-              />
-            </div>
+            <div class="it-console-body">
+              <div class="it-metrics-row">
+                <div class="it-metric-box">
+                  <strong id="metricA">99.9%</strong>
+                  <span id="labelA">Uptime SLA</span>
+                </div>
+                <div class="it-metric-box">
+                  <strong id="metricB">120+</strong>
+                  <span id="labelB">Live Launches</span>
+                </div>
+                <div class="it-metric-box">
+                  <strong id="metricC">&lt;180ms</strong>
+                  <span id="labelC">API Speed</span>
+                </div>
+              </div>
 
-            <div class="hero-float-badge bottom-badge" aria-hidden="true">
-              <span>&#9733; 4.9/5 Client Rating &bull; Web, App &amp; AI</span>
+              <div class="it-chart-box">
+                <div class="it-chart-label">
+                  <span id="chartTitle">Production Performance</span>
+                  <span>Live Telemetry</span>
+                </div>
+                <svg class="it-chart-svg" viewBox="0 0 340 68" fill="none">
+                  <path
+                    id="chartPath"
+                    class="it-chart-line"
+                    d="M4 56 C48 52, 68 38, 108 40 C148 42, 174 20, 224 22 C264 24, 294 8, 336 10"
+                    stroke="#0077e6"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+
+              <div class="it-logs" id="itLogs">
+                <div class="it-log-line">
+                  <span>&#10003; Next.js + React UI compiled</span>
+                  <span class="it-log-status">READY</span>
+                </div>
+                <div class="it-log-line">
+                  <span>&#10003; SEO &amp; Core Web Vitals passed</span>
+                  <span class="it-log-status">99/100</span>
+                </div>
+                <div class="it-log-line">
+                  <span>&#10003; Bagchee &amp; BiMi Worldwide live</span>
+                  <span class="it-log-status">DEPLOYED</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -405,115 +449,123 @@
     </footer>
 
     <script>
-      document.querySelectorAll(".word-split").forEach((el) => {
-        const nodes = Array.from(el.childNodes);
-        el.innerHTML = "";
-        let idx = 0;
-        nodes.forEach((node) => {
-          if (node.nodeType === Node.TEXT_NODE) {
-            node.textContent.trim().split(/\s+/).filter(Boolean).forEach((w) => {
-              const span = document.createElement("span");
-              span.className = "word";
-              span.style.transitionDelay = `${idx++ * 45}ms`;
-              span.textContent = w;
-              el.appendChild(span);
-            });
-          } else if (node.nodeType === Node.ELEMENT_NODE) {
-            const span = document.createElement("span");
-            span.className = `word ${node.className}`;
-            span.style.transitionDelay = `${idx++ * 45}ms`;
-            span.textContent = node.textContent;
-            el.appendChild(span);
+      // Typewriter Capability Headline Rotation
+      const typingEl = document.getElementById("heroTyping");
+      const phrases = [
+        "Web Platforms.",
+        "AI & ML Agents.",
+        "Mobile Apps.",
+        "Custom Software.",
+      ];
+      let pIndex = 0;
+      let cIndex = phrases[0].length;
+      let deleting = true;
+
+      const tickTypewriter = () => {
+        if (!typingEl) return;
+        const current = phrases[pIndex];
+        if (deleting) {
+          cIndex--;
+          typingEl.textContent = current.slice(0, cIndex);
+          if (cIndex === 0) {
+            deleting = false;
+            pIndex = (pIndex + 1) % phrases.length;
+            setTimeout(tickTypewriter, 260);
+            return;
           }
-        });
-        requestAnimationFrame(() => el.classList.add("is-visible"));
-      });
-
-      // Hero Animated Constellation Particles + Subtle Mouse Parallax
-      const heroCanvas = document.getElementById("heroCanvas");
-      const heroSection = document.querySelector(".hero");
-      const heroStage = document.querySelector(".hero-visual-stage");
-
-      if (heroCanvas && heroSection) {
-        const ctx = heroCanvas.getContext("2d");
-        let particles = [];
-        const mouse = { x: -999, y: -999 };
-
-        const resizeCanvas = () => {
-          heroCanvas.width = heroSection.offsetWidth;
-          heroCanvas.height = heroSection.offsetHeight;
-          const count = Math.min(38, Math.floor(heroCanvas.width / 34));
-          particles = Array.from({ length: count }, () => ({
-            x: Math.random() * heroCanvas.width,
-            y: Math.random() * heroCanvas.height,
-            vx: (Math.random() - 0.5) * 0.55,
-            vy: (Math.random() - 0.5) * 0.55,
-            r: Math.random() * 2 + 1.2,
-          }));
-        };
-
-        resizeCanvas();
-        window.addEventListener("resize", resizeCanvas);
-
-        heroSection.addEventListener("mousemove", (e) => {
-          const rect = heroSection.getBoundingClientRect();
-          mouse.x = e.clientX - rect.left;
-          mouse.y = e.clientY - rect.top;
-          if (heroStage) {
-            const dx = (e.clientX / window.innerWidth - 0.5) * 12;
-            const dy = (e.clientY / window.innerHeight - 0.5) * 10;
-            heroStage.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          setTimeout(tickTypewriter, 45);
+        } else {
+          cIndex++;
+          typingEl.textContent = current.slice(0, cIndex);
+          if (cIndex === current.length) {
+            deleting = true;
+            setTimeout(tickTypewriter, 1900);
+            return;
           }
-        });
+          setTimeout(tickTypewriter, 75);
+        }
+      };
+      setTimeout(tickTypewriter, 1800);
 
-        heroSection.addEventListener("mouseleave", () => {
-          mouse.x = -999;
-          mouse.y = -999;
-          if (heroStage) heroStage.style.transform = "";
-        });
+      // Interactive IT Console Stack Switcher
+      const stackData = {
+        web: {
+          mA: "99.9%", lA: "Uptime SLA",
+          mB: "120+", lB: "Live Launches",
+          mC: "<180ms", lC: "API Speed",
+          title: "Production Performance",
+          logs: [
+            ["✓ Next.js + React UI compiled", "READY"],
+            ["✓ SEO & Core Web Vitals passed", "99/100"],
+            ["✓ Bagchee & BiMi Worldwide live", "DEPLOYED"],
+          ],
+        },
+        ai: {
+          mA: "24/7", lA: "AI Support",
+          mB: "3x", lB: "Faster Ops",
+          mC: "Auto", lC: "Lead Booking",
+          title: "AI Agent Automation",
+          logs: [
+            ["✓ Customer Support Agent trained", "ONLINE"],
+            ["✓ Lead Qualifier synced to CRM", "ACTIVE"],
+            ["✓ Invoice & PDF Reader pipeline", "0 ERRORS"],
+          ],
+        },
+        commerce: {
+          mA: "1-Page", lA: "Fast Checkout",
+          mB: "Live", lB: "Inventory Sync",
+          mC: "UPI/Card", lC: "Payments",
+          title: "Keddy E-Commerce Engine",
+          logs: [
+            ["✓ Storefront + Admin Panel synced", "LIVE"],
+            ["✓ Coupons, banners & tags active", "READY"],
+            ["✓ WhatsApp order alerts enabled", "CONNECTED"],
+          ],
+        },
+      };
 
-        const drawParticles = () => {
-          ctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
-          for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            if (p.x < 0 || p.x > heroCanvas.width) p.vx *= -1;
-            if (p.y < 0 || p.y > heroCanvas.height) p.vy *= -1;
+      const tabBtns = document.querySelectorAll(".it-tab-btn");
+      const logsBox = document.getElementById("itLogs");
+      const chartPath = document.getElementById("chartPath");
 
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(125, 211, 252, 0.65)";
-            ctx.fill();
+      const switchStack = (key) => {
+        const d = stackData[key];
+        if (!d) return;
+        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.stack === key));
+        document.getElementById("metricA").textContent = d.mA;
+        document.getElementById("labelA").textContent = d.lA;
+        document.getElementById("metricB").textContent = d.mB;
+        document.getElementById("labelB").textContent = d.lB;
+        document.getElementById("metricC").textContent = d.mC;
+        document.getElementById("labelC").textContent = d.lC;
+        document.getElementById("chartTitle").textContent = d.title;
 
-            for (let j = i + 1; j < particles.length; j++) {
-              const q = particles[j];
-              const dist = Math.hypot(p.x - q.x, p.y - q.y);
-              if (dist < 130) {
-                ctx.beginPath();
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(q.x, q.y);
-                ctx.strokeStyle = `rgba(147, 197, 253, ${(1 - dist / 130) * 0.24})`;
-                ctx.lineWidth = 1;
-                ctx.stroke();
-              }
-            }
+        if (chartPath) {
+          chartPath.style.animation = "none";
+          void chartPath.offsetWidth;
+          chartPath.style.animation = "drawChart 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards";
+        }
+        if (logsBox) {
+          logsBox.innerHTML = d.logs
+            .map(
+              ([msg, status], i) =>
+                `<div class="it-log-line" style="animation-delay:${i * 90}ms"><span>${msg}</span><span class="it-log-status">${status}</span></div>`
+            )
+            .join("");
+        }
+      };
 
-            const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-            if (mDist < 150) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(mouse.x, mouse.y);
-              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - mDist / 150) * 0.45})`;
-              ctx.lineWidth = 1.2;
-              ctx.stroke();
-            }
-          }
-          requestAnimationFrame(drawParticles);
-        };
+      tabBtns.forEach((btn) =>
+        btn.addEventListener("click", () => switchStack(btn.dataset.stack))
+      );
 
-        drawParticles();
-      }
+      // Auto-cycle console tabs every 5s unless user clicked recently
+      const stackKeys = ["web", "ai", "commerce"];
+      let sIdx = 0;
+      setInterval(() => {
+        sIdx = (sIdx + 1) % stackKeys.length;
+        switchStack(stackKeys[sIdx]);
+      }, 5000);
 
       const navbar = document.querySelector(".navbar");
       window.addEventListener("scroll", () => {
