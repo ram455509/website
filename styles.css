@@ -126,6 +126,18 @@ body {
   }
 }
 
+@keyframes heroTextShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 /* Word-Split & Scroll Reveal */
 .word-split .word {
   display: inline-block;
@@ -503,9 +515,29 @@ body {
   background: #e0f2fe;
 }
 
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero h1 .hero-shimmer {
+  background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 45%, #38bdf8 65%, #ffffff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroTextShimmer 5s linear infinite;
+}
+
 .hero-visual-stage {
   position: relative;
-  animation: heroFloat 7s ease-in-out infinite;
+  animation: heroFloat 6.5s ease-in-out infinite;
+  transition: transform 0.25s ease-out;
+  will-change: transform;
 }
 
 .hero-grid-bg {

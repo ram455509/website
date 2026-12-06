@@ -50,6 +50,7 @@
       <!-- Halka Dark Blue Animated Hero -->
       <section class="hero" aria-labelledby="hero-heading">
         <div class="hero-grid-bg" aria-hidden="true"></div>
+        <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="container hero-split">
           <div>
@@ -57,7 +58,7 @@
               >Since 2019 &bull; 4.9/5 Client Rating &bull; 120+ Launches</span
             >
             <h1 id="hero-heading" class="word-split">
-              Custom Web, Mobile &amp; AI Software Built Around Your Business.
+              Custom <span class="hero-shimmer">Web, Mobile &amp; AI</span> Software Built Around Your Business.
             </h1>
             <p class="hero-sub">
               Great technology should feel effortless. Whether you&rsquo;re
@@ -408,12 +409,114 @@
 
     <script>
       document.querySelectorAll(".word-split").forEach((el) => {
-        const words = el.textContent.trim().split(/\s+/);
-        el.innerHTML = words
-          .map((w, i) => `<span class="word" style="transition-delay:${i * 45}ms">${w}</span>`)
-          .join("");
+        const nodes = Array.from(el.childNodes);
+        el.innerHTML = "";
+        let idx = 0;
+        nodes.forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            node.textContent.trim().split(/\s+/).filter(Boolean).forEach((w) => {
+              const span = document.createElement("span");
+              span.className = "word";
+              span.style.transitionDelay = `${idx++ * 45}ms`;
+              span.textContent = w;
+              el.appendChild(span);
+            });
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            const span = document.createElement("span");
+            span.className = `word ${node.className}`;
+            span.style.transitionDelay = `${idx++ * 45}ms`;
+            span.textContent = node.textContent;
+            el.appendChild(span);
+          }
+        });
         requestAnimationFrame(() => el.classList.add("is-visible"));
       });
+
+      // Hero Animated Constellation Particles + Subtle Mouse Parallax
+      const heroCanvas = document.getElementById("heroCanvas");
+      const heroSection = document.querySelector(".hero");
+      const heroStage = document.querySelector(".hero-visual-stage");
+
+      if (heroCanvas && heroSection) {
+        const ctx = heroCanvas.getContext("2d");
+        let particles = [];
+        const mouse = { x: -999, y: -999 };
+
+        const resizeCanvas = () => {
+          heroCanvas.width = heroSection.offsetWidth;
+          heroCanvas.height = heroSection.offsetHeight;
+          const count = Math.min(38, Math.floor(heroCanvas.width / 34));
+          particles = Array.from({ length: count }, () => ({
+            x: Math.random() * heroCanvas.width,
+            y: Math.random() * heroCanvas.height,
+            vx: (Math.random() - 0.5) * 0.55,
+            vy: (Math.random() - 0.5) * 0.55,
+            r: Math.random() * 2 + 1.2,
+          }));
+        };
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+
+        heroSection.addEventListener("mousemove", (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+          if (heroStage) {
+            const dx = (e.clientX / window.innerWidth - 0.5) * 12;
+            const dy = (e.clientY / window.innerHeight - 0.5) * 10;
+            heroStage.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          }
+        });
+
+        heroSection.addEventListener("mouseleave", () => {
+          mouse.x = -999;
+          mouse.y = -999;
+          if (heroStage) heroStage.style.transform = "";
+        });
+
+        const drawParticles = () => {
+          ctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > heroCanvas.width) p.vx *= -1;
+            if (p.y < 0 || p.y > heroCanvas.height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(125, 211, 252, 0.65)";
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const q = particles[j];
+              const dist = Math.hypot(p.x - q.x, p.y - q.y);
+              if (dist < 130) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = `rgba(147, 197, 253, ${(1 - dist / 130) * 0.24})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+
+            const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+            if (mDist < 150) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - mDist / 150) * 0.45})`;
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+            }
+          }
+          requestAnimationFrame(drawParticles);
+        };
+
+        drawParticles();
+      }
 
       const navbar = document.querySelector(".navbar");
       window.addEventListener("scroll", () => {
