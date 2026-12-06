@@ -737,6 +737,19 @@ body {
   transform: translateY(-2px);
 }
 
+.page-pill-highlight {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--navy-deep);
+  border-color: #ffffff;
+  box-shadow: 0 10px 24px rgba(7, 25, 58, 0.2);
+}
+
+.page-pill-highlight:hover {
+  background: #ffffff;
+  color: var(--brand-blue);
+  box-shadow: 0 14px 28px rgba(7, 25, 58, 0.28);
+}
+
 /* Marquee Strip */
 .marquee-strip {
   background: var(--bg-white);
