@@ -99,6 +99,33 @@ body {
   }
 }
 
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes badgeBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes gridDrift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 48px 48px;
+  }
+}
+
 /* Word-Split & Scroll Reveal */
 .word-split .word {
   display: inline-block;
@@ -476,12 +503,69 @@ body {
   background: #e0f2fe;
 }
 
+.hero-visual-stage {
+  position: relative;
+  animation: heroFloat 7s ease-in-out infinite;
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(186, 230, 253, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(186, 230, 253, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 60% 45%, black 30%, transparent 82%);
+  animation: gridDrift 18s linear infinite;
+  pointer-events: none;
+}
+
+.hero-float-badge {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  color: var(--navy-deep);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 16px 36px rgba(7, 17, 36, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  animation: badgeBob 5s ease-in-out infinite;
+}
+
+.hero-float-badge.top-badge {
+  top: -16px;
+  right: 18px;
+}
+
+.hero-float-badge.bottom-badge {
+  bottom: -16px;
+  left: 18px;
+  animation-delay: -2.5s;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-blue);
+  box-shadow: 0 0 10px var(--brand-blue);
+}
+
 .hero-visual-frame {
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(186, 230, 253, 0.28);
-  box-shadow: 0 24px 52px rgba(7, 17, 36, 0.34);
+  border: 1px solid rgba(186, 230, 253, 0.34);
+  box-shadow:
+    0 28px 60px rgba(7, 17, 36, 0.42),
+    0 0 40px rgba(0, 87, 255, 0.22);
   transition: transform 0.5s var(--ease-expo);
 }
 
