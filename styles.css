@@ -7,9 +7,10 @@
   --brand-cyan: #0ea5e9;
   --accent-lime: #a3e635;
 
-  /* Light Surfaces (Soft Ice-Blue Page Background + Crisp White Cards) */
+  /* Pure White Page Background + Soft Ice-Blue Foreground Cards */
   --bg-white: #ffffff;
-  --bg-light: #eaf2ff;
+  --bg-light: #ffffff;
+  --bg-card-ice: #eaf2ff;
   --bg-soft: #e3eeff;
 
   /* Lighter Royal-to-Azure Blue (Matching User Swatches) */
@@ -834,8 +835,8 @@ body {
 }
 
 .work-card {
-  background: var(--bg-white);
-  border: 1px solid var(--border-light);
+  background: var(--bg-card-ice);
+  border: 1px solid var(--border-blue);
   border-radius: 14px;
   padding: 20px;
   display: block;
@@ -930,8 +931,8 @@ body {
 }
 
 .client-work-card {
-  background: var(--bg-white);
-  border: 1px solid var(--border-light);
+  background: var(--bg-card-ice);
+  border: 1px solid var(--border-blue);
   border-radius: 14px;
   padding: 16px;
   display: flex;
@@ -1117,9 +1118,9 @@ body {
 }
 
 .agent-card {
-  background: var(--bg-white);
+  background: var(--bg-card-ice);
   color: var(--ink-dark);
-  border: 1px solid var(--border-light);
+  border: 1px solid var(--border-blue);
   border-radius: 14px;
   padding: 26px;
 }
@@ -1216,8 +1217,8 @@ body {
 .product-feature-row {
   border-radius: 16px;
   padding: 36px 40px;
-  background: var(--bg-white);
-  border: 1px solid var(--border-light);
+  background: var(--bg-card-ice);
+  border: 1px solid var(--border-blue);
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: 36px;
@@ -1403,8 +1404,8 @@ body {
 }
 
 .stat-card {
-  background: var(--bg-white);
-  border: 1px solid var(--border-light);
+  background: var(--bg-card-ice);
+  border: 1px solid var(--border-blue);
   border-radius: 14px;
   padding: 26px 22px;
   text-align: center;
@@ -1434,8 +1435,8 @@ body {
 }
 
 .why-card {
-  background: var(--bg-white);
-  border: 1px solid var(--border-light);
+  background: var(--bg-card-ice);
+  border: 1px solid var(--border-blue);
   border-radius: 14px;
   padding: 28px;
 }
@@ -1586,8 +1587,8 @@ body {
 }
 
 .contact-form {
-  background: var(--bg-white);
-  border: 1px solid var(--border-light);
+  background: var(--bg-card-ice);
+  border: 1px solid var(--border-blue);
   border-radius: 16px;
   padding: 32px;
   display: grid;
