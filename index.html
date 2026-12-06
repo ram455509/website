@@ -400,21 +400,19 @@
             </div>
           </div>
 
-          <form
-            class="contact-form reveal delay-1"
-            onsubmit="event.preventDefault(); this.querySelector('.form-status').textContent = 'Thank you! We received your message and will reply within 24 hours.'; this.reset();"
-          >
+          <form id="contactForm" class="contact-form reveal delay-1">
             <div class="form-row">
               <label for="name">Your Name</label>
-              <input id="name" type="text" placeholder="e.g. Rahul Sharma" required />
+              <input id="name" name="name" type="text" required />
             </div>
             <div class="form-row">
               <label for="email">Email Address</label>
-              <input id="email" type="email" placeholder="you@company.com" required />
+              <input id="email" name="email" type="email" required />
             </div>
             <div class="form-row">
               <label for="topic">What Can We Help With?</label>
-              <select id="topic">
+              <select id="topic" name="topic">
+                <option value="" disabled selected>Select an option</option>
                 <option>Web &amp; Application Development</option>
                 <option>Custom Development (Turn Idea Into Reality)</option>
                 <option>AI &amp; ML Integration</option>
@@ -424,12 +422,7 @@
             </div>
             <div class="form-row">
               <label for="message">Tell Us About Your Project</label>
-              <textarea
-                id="message"
-                rows="3"
-                placeholder="Share your goals, timeline, or any questions..."
-                required
-              ></textarea>
+              <textarea id="message" name="message" rows="3" required></textarea>
             </div>
             <button type="submit" class="btn-submit">Send Message &rarr;</button>
             <p class="form-status" aria-live="polite"></p>
@@ -582,6 +575,33 @@
         });
       }, { threshold: 0.05, rootMargin: "0px 0px 80px 0px" });
       reveals.forEach((el) => observer.observe(el));
+
+      // Send Contact Form Submissions Directly to info@keddytech.com
+      const contactForm = document.getElementById("contactForm");
+      if (contactForm) {
+        contactForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const statusEl = contactForm.querySelector(".form-status");
+          statusEl.textContent = "Sending your message...";
+          const formData = new FormData(contactForm);
+          formData.append("_subject", "New Project Inquiry — Keddy Tech Solution");
+          try {
+            const res = await fetch("https://formsubmit.co/ajax/info@keddytech.com", {
+              method: "POST",
+              headers: { Accept: "application/json" },
+              body: formData,
+            });
+            if (res.ok) {
+              statusEl.textContent = "Thank you! Your inquiry has been sent to info@keddytech.com.";
+              contactForm.reset();
+            } else {
+              statusEl.textContent = "Could not send right now. Please email info@keddytech.com directly.";
+            }
+          } catch {
+            statusEl.textContent = "Network error. Please email info@keddytech.com directly.";
+          }
+        });
+      }
     </script>
   </body>
 </html>
