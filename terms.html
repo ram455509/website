@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261206" />
+    <link rel="stylesheet" href="./styles.css?v=20261208j" />
   </head>
   <body>
     <header class="navbar">
@@ -70,17 +70,43 @@
 
     <main>
       <section class="page-hero">
-        <div class="container">
-          <span class="eyebrow">Legal &bull; Plain English</span>
-          <h1>Terms &amp; Conditions</h1>
-          <p>
-            No confusing legal maze. Here&rsquo;s a clear, honest overview of
-            how we work together, what you own, and how we keep every project
-            fair for both sides.
-          </p>
-          <div class="page-hero-pills">
-            <span class="page-pill">Last Updated: December 2026</span>
-            <span class="page-pill">Keddy Tech Solution</span>
+        <div class="container page-hero-grid">
+          <div>
+            <span class="eyebrow">Legal &bull; Plain English</span>
+            <h1>Terms &amp; Conditions</h1>
+            <p>
+              No confusing legal maze. Here&rsquo;s a clear, honest overview of
+              how we work together, what you own, and how we keep every project
+              fair for both sides.
+            </p>
+            <div class="page-hero-pills">
+              <span class="page-pill">Last Updated: December 2026</span>
+              <span class="page-pill">Keddy Tech Solution</span>
+            </div>
+          </div>
+
+          <div class="hero-legal-card" aria-label="Terms Highlights">
+            <div class="hero-legal-row">
+              <span class="hero-legal-icon" aria-hidden="true"><i data-lucide="file-check-2"></i></span>
+              <div>
+                <strong>100% Client IP Ownership</strong>
+                <span>Custom code and designs transfer fully to you on completion.</span>
+              </div>
+            </div>
+            <div class="hero-legal-row">
+              <span class="hero-legal-icon" aria-hidden="true"><i data-lucide="milestone"></i></span>
+              <div>
+                <strong>Transparent Milestones</strong>
+                <span>Payments tied directly to working, approved deliverables.</span>
+              </div>
+            </div>
+            <div class="hero-legal-row">
+              <span class="hero-legal-icon" aria-hidden="true"><i data-lucide="life-buoy"></i></span>
+              <div>
+                <strong>Post-Launch Warranty</strong>
+                <span>Dedicated bug-fix window and optional 24/7 care plans.</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -284,6 +310,10 @@
         <img src="https://keddy-tech-solution.surge.sh/logo.png" alt="" />
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>

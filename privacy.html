@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261206" />
+    <link rel="stylesheet" href="./styles.css?v=20261208j" />
   </head>
   <body>
     <header class="navbar">
@@ -70,17 +70,43 @@
 
     <main>
       <section class="page-hero">
-        <div class="container">
-          <span class="eyebrow">Privacy &bull; Transparency First</span>
-          <h1>Privacy Policy</h1>
-          <p>
-            Your trust matters more than anything else. Here&rsquo;s exactly
-            what information we collect when you contact us, why we need it, and
-            how we keep it safe.
-          </p>
-          <div class="page-hero-pills">
-            <span class="page-pill">Last Updated: December 2026</span>
-            <span class="page-pill">Zero Data Selling</span>
+        <div class="container page-hero-grid">
+          <div>
+            <span class="eyebrow">Privacy &bull; Transparency First</span>
+            <h1>Privacy Policy</h1>
+            <p>
+              Your trust matters more than anything else. Here&rsquo;s exactly
+              what information we collect when you contact us, why we need it, and
+              how we keep it safe.
+            </p>
+            <div class="page-hero-pills">
+              <span class="page-pill">Last Updated: December 2026</span>
+              <span class="page-pill">Zero Data Selling</span>
+            </div>
+          </div>
+
+          <div class="hero-legal-card" aria-label="Privacy Highlights">
+            <div class="hero-legal-row">
+              <span class="hero-legal-icon" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+              <div>
+                <strong>Zero Third-Party Selling</strong>
+                <span>We never sell, rent, or trade your inquiry details.</span>
+              </div>
+            </div>
+            <div class="hero-legal-row">
+              <span class="hero-legal-icon" aria-hidden="true"><i data-lucide="lock"></i></span>
+              <div>
+                <strong>NDA-Ready Confidentiality</strong>
+                <span>Your project ideas and code remain strictly private.</span>
+              </div>
+            </div>
+            <div class="hero-legal-row">
+              <span class="hero-legal-icon" aria-hidden="true"><i data-lucide="trash-2"></i></span>
+              <div>
+                <strong>Full Data Control</strong>
+                <span>Request updates or deletion anytime via info@keddytech.com.</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -277,6 +303,10 @@
         <img src="https://keddy-tech-solution.surge.sh/logo.png" alt="" />
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>

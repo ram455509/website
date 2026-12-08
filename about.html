@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261206" />
+    <link rel="stylesheet" href="./styles.css?v=20261208j" />
   </head>
   <body>
     <header class="navbar">
@@ -65,7 +65,7 @@
     </header>
 
     <main>
-      <!-- Light + Soft-Blue About Hero -->
+      <!-- Blue & White Architectural About Hero with Modular Photo Collage -->
       <section class="page-hero">
         <div class="container page-hero-grid">
           <div>
@@ -76,6 +76,12 @@
               dependable software without the confusing jargon, missed
               deadlines, or hidden surprises.
             </p>
+            <div class="hero-squiggle" aria-hidden="true">
+              <svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6c8-4 14 2 10 8s-2 8 10 6l8-1" />
+                <path d="M27 14l5 5-6 4" />
+              </svg>
+            </div>
             <div class="page-hero-pills">
               <a href="#story" class="page-pill">Our Story</a>
               <a href="#how-we-work" class="page-pill">How We Work</a>
@@ -83,13 +89,12 @@
             </div>
           </div>
 
-          <div class="hero-visual-frame">
-            <img
-              src="./assets/staff-aug-hero.jpg"
-              alt="Keddy Tech Solution engineering team collaboration graphic"
-              width="1280"
-              height="720"
-            />
+          <div class="hero-collage-wrap" aria-label="Keddy Tech Team">
+            <div class="hero-dot-matrix" aria-hidden="true"></div>
+            <div class="hero-accent-ring" aria-hidden="true"></div>
+            <div class="hero-single-frame">
+              <img src="./assets/aboutus-hero.png" alt="Keddy Tech Solution engineering team collaboration" width="1280" height="960" />
+            </div>
           </div>
         </div>
       </section>
@@ -98,13 +103,7 @@
       <section id="story" class="section-light" style="scroll-margin-top: 90px;">
         <div class="container">
           <div class="about-stage">
-            <span class="cursor-pill cursor-blue" aria-hidden="true">&#9654; Engineering</span>
-            <span class="cursor-pill cursor-lime" aria-hidden="true">&#9654; UI / UX Craft</span>
-            <span class="cursor-pill cursor-cyan" aria-hidden="true">&#9654; AI Workflows</span>
-            <span class="cursor-pill cursor-white" aria-hidden="true">&#9654; 24/7 Support</span>
-
             <div class="about-center">
-              <span class="eyebrow">Our Story</span>
               <h2 class="split-title">
                 We are <span class="muted">Keddy Tech.</span>
               </h2>
@@ -114,12 +113,6 @@
                 into dependable software—from Bagchee.com and BiMi Worldwide to
                 KuberDebt, Keddy CRM, and Keddy E-Commerce.
               </p>
-
-              <div class="about-pills">
-                <span class="about-stat-pill">Direct Engineer Access</span>
-                <span class="about-stat-pill">Weekly Live Demos</span>
-                <span class="about-stat-pill">100% Code Ownership</span>
-              </div>
 
               <a href="./index.html#contact" class="arrow-cta">
                 <span>Work with our team</span>
@@ -161,7 +154,6 @@
         <div class="container">
           <div class="section-head-row">
             <div>
-              <span class="eyebrow">How We Work</span>
               <h2 class="split-title">
                 Our step-by-step <span class="muted">way of working.</span>
               </h2>
@@ -214,7 +206,6 @@
         <div class="container">
           <div class="section-head-row">
             <div>
-              <span class="eyebrow">Why Choose Us</span>
               <h2 class="split-title">
                 Why clients trust <span class="muted">Keddy Tech Solution.</span>
               </h2>
@@ -227,7 +218,6 @@
 
           <div class="why-grid">
             <article class="why-card">
-              <span class="agent-badge">Zero Middlemen</span>
               <h4>Talk Directly to Engineers</h4>
               <p>
                 You work straight with the developers and designers building
@@ -237,7 +227,6 @@
             </article>
 
             <article class="why-card">
-              <span class="agent-badge">100% Ownership</span>
               <h4>You Own Every Line of Code</h4>
               <p>
                 Once your project is complete, your website, app, database, and
@@ -246,7 +235,6 @@
             </article>
 
             <article class="why-card">
-              <span class="agent-badge">Proven Products</span>
               <h4>Battle-Tested In-House Tech</h4>
               <p>
                 From Keddy CRM and Keddy E-Commerce to Bulk Mailing and AI
@@ -256,7 +244,6 @@
             </article>
 
             <article class="why-card">
-              <span class="agent-badge">Transparent Pricing</span>
               <h4>Milestone-Based &amp; Fair</h4>
               <p>
                 Clear milestones tied to real working deliverables—you always
@@ -265,7 +252,6 @@
             </article>
 
             <article class="why-card">
-              <span class="agent-badge">Speed &amp; SEO</span>
               <h4>High-Resolution &amp; Fast</h4>
               <p>
                 Every site we build is optimized for mobile responsiveness,
@@ -274,7 +260,6 @@
             </article>
 
             <article class="why-card">
-              <span class="agent-badge">Long-Term Partner</span>
               <h4>24/7 Post-Launch Support</h4>
               <p>
                 We don&rsquo;t disappear after launch day. Our team stays
@@ -291,10 +276,6 @@
           <div class="cta-card">
             <div class="cta-inner">
               <div>
-                <span class="cta-pill">
-                  <span class="cta-dot" aria-hidden="true"></span>
-                  Ready to Start &bull; Since 2019
-                </span>
                 <h2 class="cta-title">
                   Let&rsquo;s build something remarkable together.
                 </h2>
@@ -377,6 +358,10 @@
         <img src="https://keddy-tech-solution.surge.sh/logo.png" alt="" />
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>

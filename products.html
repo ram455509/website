@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261206b" />
+    <link rel="stylesheet" href="./styles.css?v=20261208j" />
   </head>
   <body>
     <header class="navbar">
@@ -74,6 +74,12 @@
               Start faster with our proven platforms for high-deliverability
               bulk mailing, team CRM pipelines, and full-featured online stores.
             </p>
+            <div class="hero-squiggle" aria-hidden="true">
+              <svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6c8-4 14 2 10 8s-2 8 10 6l8-1" />
+                <path d="M27 14l5 5-6 4" />
+              </svg>
+            </div>
             <div class="page-hero-pills">
               <a href="#bulk-mailing" class="page-pill page-pill-highlight">Bulk Mailing Solution</a>
               <a href="#keddy-crm" class="page-pill page-pill-highlight">Keddy CRM</a>
@@ -81,13 +87,12 @@
             </div>
           </div>
 
-          <div class="hero-visual-frame">
-            <img
-              src="./assets/product-ecommerce.jpg"
-              alt="Keddy Tech Solution software product suite graphic"
-              width="1280"
-              height="720"
-            />
+          <div class="hero-collage-wrap" aria-label="Keddy Tech Software Product Suite">
+            <div class="hero-dot-matrix" aria-hidden="true"></div>
+            <div class="hero-accent-ring" aria-hidden="true"></div>
+            <div class="hero-single-frame">
+              <img src="./assets/our-product-hero.png" alt="Keddy Tech Solution software product suite" width="1280" height="960" />
+            </div>
           </div>
         </div>
       </section>
@@ -98,7 +103,6 @@
             <!-- 01: Keddy Tech Bulk Mailing Solution -->
             <article id="bulk-mailing" class="product-feature-row soft-tint">
               <div>
-                <span class="product-tag">01 / Flagship &bull; Email Infrastructure</span>
                 <h3>Keddy Tech Bulk Mailing Solution</h3>
                 <p>
                   Built for businesses that need to send thousands of
@@ -147,7 +151,6 @@
             <!-- 02: Keddy CRM -->
             <article id="keddy-crm" class="product-feature-row">
               <div>
-                <span class="product-tag">02 / CRM &bull; Customer &amp; Sales Pipeline</span>
                 <h3>Keddy CRM</h3>
                 <p>
                   Stops your team from losing leads in messy spreadsheets.
@@ -207,7 +210,6 @@
             <!-- 03: Keddy E-Commerce -->
             <article id="keddy-ecommerce" class="product-feature-row soft-tint">
               <div>
-                <span class="product-tag">03 / E-Commerce &bull; Admin &amp; Storefront</span>
                 <h3>Keddy E-Commerce</h3>
                 <p>
                   Everything a growing brand needs to sell online faster. We
@@ -274,10 +276,6 @@
           <div class="cta-card">
             <div class="cta-inner">
               <div>
-                <span class="cta-pill">
-                  <span class="cta-dot" aria-hidden="true"></span>
-                  Live Demo &bull; White-Label Ready
-                </span>
                 <h2 class="cta-title">
                   Want a live walkthrough of Bulk Mailing, Keddy CRM, or E-Commerce?
                 </h2>
@@ -360,6 +358,10 @@
         <img src="https://keddy-tech-solution.surge.sh/logo.png" alt="" />
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>

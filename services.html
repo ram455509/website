@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20261206" />
+    <link rel="stylesheet" href="./styles.css?v=20261208j" />
   </head>
   <body>
     <header class="navbar">
@@ -69,7 +69,7 @@
     </header>
 
     <main>
-      <!-- Services Detail Hero (Light + Soft Cool Blue) -->
+      <!-- Blue & White Architectural Services Hero with Modular Photo Collage -->
       <section class="page-hero">
         <div class="container page-hero-grid">
           <div>
@@ -79,6 +79,12 @@
               Every service below includes what we actually do for your business
               and real examples of what our team has built in practice.
             </p>
+            <div class="hero-squiggle" aria-hidden="true">
+              <svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6c8-4 14 2 10 8s-2 8 10 6l8-1" />
+                <path d="M27 14l5 5-6 4" />
+              </svg>
+            </div>
             <div class="page-hero-pills">
               <a href="#web-app" class="page-pill">01. Web &amp; App Development</a>
               <a href="#ai-ml" class="page-pill">02. AI &amp; ML Integration</a>
@@ -87,13 +93,12 @@
             </div>
           </div>
 
-          <div class="hero-visual-frame">
-            <img
-              src="./assets/ai-ml-hero.jpg"
-              alt="High-resolution Keddy Tech Solution engineering and AI graphic"
-              width="1280"
-              height="720"
-            />
+          <div class="hero-collage-wrap" aria-label="Keddy Tech Engineering Services">
+            <div class="hero-dot-matrix" aria-hidden="true"></div>
+            <div class="hero-accent-ring" aria-hidden="true"></div>
+            <div class="hero-single-frame">
+              <img src="./assets/services-hero.png" alt="Keddy Tech Solution web, mobile, and AI engineering" width="1280" height="960" />
+            </div>
           </div>
         </div>
       </section>
@@ -107,7 +112,6 @@
         <div class="container">
           <div class="section-head-row">
             <div>
-              <span class="eyebrow">01 / Web &amp; Application Development</span>
               <h2 class="split-title">
                 Fast websites &amp; <span class="muted">mobile apps.</span>
               </h2>
@@ -122,7 +126,6 @@
           <div class="client-showcase" style="margin-top: 0; padding-top: 0; border-top: none;">
             <div class="client-showcase-head">
               <div>
-                <span class="eyebrow">What We Built in Practice</span>
                 <h3>Live Client Websites Built by Keddy Tech Solution</h3>
               </div>
               <p class="lead-copy">
@@ -148,7 +151,6 @@
                 <div class="client-work-info">
                   <div class="client-work-top">
                     <h4>Bagchee.com</h4>
-                    <span class="built-badge">Built by Us</span>
                   </div>
                   <p>
                     Online bookstore &amp; global e-commerce platform with
@@ -186,7 +188,6 @@
                 <div class="client-work-info">
                   <div class="client-work-top">
                     <h4>BiMi Worldwide</h4>
-                    <span class="built-badge">Built by Us</span>
                   </div>
                   <p>
                     Global sourcing, trade compliance, and international
@@ -224,7 +225,6 @@
                 <div class="client-work-info">
                   <div class="client-work-top">
                     <h4>KuberDebt</h4>
-                    <span class="built-badge">Built by Us</span>
                   </div>
                   <p>
                     Debt resolution and financial advisory platform featuring
@@ -282,7 +282,6 @@
         <div class="container">
           <div class="ai-ml-hero-grid">
             <div class="ai-ml-copy">
-              <span class="eyebrow">02 / AI &amp; ML Integration</span>
               <h2 class="split-title" style="font-size: clamp(1.9rem, 3.4vw, 2.8rem); margin-bottom: 14px;">
                 Practical AI &amp; <span class="muted">easy-to-build agents.</span>
               </h2>
@@ -292,11 +291,6 @@
                 into your website, CRM, or internal tools—saving hours of
                 repetitive work every week.
               </p>
-              <div class="ai-ml-highlights">
-                <span class="ai-pill">Fast Setup</span>
-                <span class="ai-pill">Trained on Your Data</span>
-                <span class="ai-pill">Works With Your Tools</span>
-              </div>
               <a href="./index.html#contact" class="arrow-cta">
                 <span>Build your AI agent</span>
                 <span class="arrow-box" aria-hidden="true">
@@ -328,7 +322,6 @@
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                   </svg>
                 </div>
-                <span class="agent-badge">24/7 Support</span>
               </div>
               <h4>Customer Support Agent</h4>
               <p>
@@ -346,7 +339,6 @@
                     <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
                   </svg>
                 </div>
-                <span class="agent-badge">Auto-Booking</span>
               </div>
               <h4>Lead &amp; Sales Qualifier Agent</h4>
               <p>
@@ -365,7 +357,6 @@
                     <line x1="16" y1="17" x2="8" y2="17" />
                   </svg>
                 </div>
-                <span class="agent-badge">Zero Manual Entry</span>
               </div>
               <h4>Document &amp; Invoice Reader Agent</h4>
               <p>
@@ -395,7 +386,6 @@
             </div>
 
             <div class="ai-ml-copy">
-              <span class="eyebrow">03 / Staff Augmentation</span>
               <h3>Dedicated Engineers Who Fit Right Into Your Team.</h3>
               <p>
                 Skip months of recruiting and onboarding. We give you pre-vetted
@@ -403,11 +393,6 @@
                 standups, use your tools, and ship production code alongside
                 your team from week one.
               </p>
-              <div class="ai-ml-highlights">
-                <span class="ai-pill">Start in 48&ndash;72 Hours</span>
-                <span class="ai-pill">Flexible Monthly Scaling</span>
-                <span class="ai-pill">Direct Slack &amp; Standup Access</span>
-              </div>
               <a href="./index.html#contact" class="arrow-cta">
                 <span>Hire dedicated talent</span>
                 <span class="arrow-box" aria-hidden="true">
@@ -432,7 +417,6 @@
                       <polyline points="8 6 2 12 8 18" />
                     </svg>
                   </div>
-                  <span class="agent-badge">Web &amp; Backend</span>
                 </div>
                 <h4 style="margin-top: 14px;">Full-Stack Engineers</h4>
                 <p>
@@ -451,7 +435,6 @@
                       <line x1="12" y1="18" x2="12.01" y2="18" />
                     </svg>
                   </div>
-                  <span class="agent-badge">iOS &bull; Android &bull; UI</span>
                 </div>
                 <h4 style="margin-top: 14px;">Mobile &amp; UI/UX Specialists</h4>
                 <p>
@@ -471,7 +454,6 @@
                       <path d="M2 12l10 5 10-5" />
                     </svg>
                   </div>
-                  <span class="agent-badge">AI &bull; QA &bull; Ops</span>
                 </div>
                 <h4 style="margin-top: 14px;">AI, QA &amp; DevOps Engineers</h4>
                 <p>
@@ -493,9 +475,6 @@
         <div class="container">
           <div class="custom-dev-banner" style="margin-top: 0;">
             <div>
-              <span class="eyebrow" style="margin-bottom: 8px;"
-                >04 / Custom Development</span
-              >
               <h3>Have an idea? Let&rsquo;s turn it into reality.</h3>
               <p>
                 If you have a unique business concept or workflow in mind, we
@@ -518,7 +497,6 @@
 
           <div class="custom-dev-banner" style="margin-top: 24px; background: var(--bg-white);">
             <div>
-              <span class="eyebrow" style="margin-bottom: 8px;">Our Product Suite</span>
               <h3>Explore Keddy Bulk Mailing, Keddy CRM &amp; Keddy E-Commerce</h3>
               <p>
                 See live admin dashboards, feature breakdowns, and technology
@@ -546,10 +524,6 @@
           <div class="cta-card">
             <div class="cta-inner">
               <div>
-                <span class="cta-pill">
-                  <span class="cta-dot" aria-hidden="true"></span>
-                  Custom Engineering &bull; Fast Delivery
-                </span>
                 <h2 class="cta-title">
                   Need a web platform, AI agent, or dedicated engineering team?
                 </h2>
@@ -633,6 +607,10 @@
         <img src="https://keddy-tech-solution.surge.sh/logo.png" alt="" />
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>
